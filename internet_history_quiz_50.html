@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Համացանցի աշխարհը | Գիտելիքի խաղ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+:root{--bg:#080d20;--panel:#111a35;--panel2:#172344;--cyan:#52e5ff;--purple:#a78bfa;--pink:#ff7ac6;--green:#5ee6a8;--red:#ff7188;--text:#f4f6ff;--muted:#aab5d4}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--text);font-family:'Arimo',sans-serif;background:radial-gradient(circle at 15% 15%,#26356b 0,transparent 32%),radial-gradient(circle at 90% 80%,#38205f 0,transparent 30%),var(--bg);padding:22px}
+.wrap{max-width:920px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;margin:0 0 22px;gap:12px}.brand{font-weight:700;letter-spacing:.4px}.brand span{color:var(--cyan)}.pill{border:1px solid #34456f;background:#111a35;color:var(--muted);padding:9px 13px;border-radius:30px;font-size:13px}
+.card{background:linear-gradient(145deg,rgba(25,37,72,.96),rgba(13,21,45,.97));border:1px solid #35446f;border-radius:26px;padding:clamp(22px,5vw,44px);box-shadow:0 25px 80px #0007;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#52e5ff0b;right:-100px;top:-120px;pointer-events:none}
+.hero{text-align:center}.orb{width:92px;height:92px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#52e5ff2b,#a78bfa3b);border:1px solid #6d8bca;box-shadow:0 0 40px #52e5ff22}
+h1{font-family:'Manrope','Arimo',sans-serif;font-size:clamp(27px,5vw,43px);line-height:1.15;margin:8px 0 12px} .grad{background:linear-gradient(90deg,var(--cyan),#c2a7ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.65;max-width:650px;margin:0 auto 25px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}.stat{background:#ffffff09;border:1px solid #ffffff16;border-radius:14px;padding:12px 16px;min-width:115px}.stat b{display:block;font-size:20px;color:var(--cyan);margin-bottom:3px}.stat small{color:var(--muted)}
+label{display:block;text-align:left;color:#dbe4ff;font-size:14px;margin:18px 0 8px}input{width:100%;padding:16px 17px;border-radius:14px;border:1px solid #465984;background:#0b1430;color:white;font:inherit;font-size:17px;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #52e5ff20}
+button{border:0;border-radius:14px;padding:14px 20px;font:700 16px 'Arimo',sans-serif;cursor:pointer;transition:.18s transform,.18s filter}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.98)}.primary{background:linear-gradient(100deg,#42d9f3,#9b8cff);color:#091126;box-shadow:0 9px 28px #52e5ff25}.secondary{background:#ffffff0d;color:#e8edff;border:1px solid #45557e}.start{width:100%;margin-top:18px;padding:17px}.sound{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:17px}
+.hidden{display:none!important}.quizhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.player{color:var(--muted);font-size:14px}.player strong{color:white}.progressbox{margin-bottom:25px}.progresslabels{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:9px}.bar{height:9px;background:#080f25;border-radius:30px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));border-radius:30px;transition:width .35s}
+.tag{display:inline-flex;align-items:center;gap:7px;background:#52e5ff13;border:1px solid #52e5ff3c;color:var(--cyan);border-radius:30px;padding:7px 12px;font-size:13px;margin-bottom:14px}
+.question{font-size:clamp(21px,3.5vw,29px);line-height:1.45;margin:0 0 23px;max-width:760px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:#ffffff09;border:1px solid #40517b;color:#f2f5ff;text-align:left;padding:17px;border-radius:15px;min-height:68px;display:flex;align-items:center;gap:12px;line-height:1.4}.answer .letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#ffffff12;display:grid;place-items:center;color:var(--cyan);font-weight:bold}.answer.correct{border-color:var(--green);background:#5ee6a81a}.answer.wrong{border-color:var(--red);background:#ff71881a}.answer:disabled{cursor:default;transform:none;opacity:1}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:13px;line-height:1.5;display:none}.feedback.good{display:block;background:#5ee6a817;border:1px solid #5ee6a85c;color:#b7ffda}.feedback.bad{display:block;background:#ff718817;border:1px solid #ff71885c;color:#ffd0d8}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.scoremini{color:var(--muted);font-size:14px}.end{text-align:center}.resulticon{font-size:65px;margin:5px 0 12px}.scorebig{font-size:clamp(42px,8vw,66px);font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;color:transparent;margin:8px 0}.resulttext{color:var(--muted);line-height:1.6}.cert{margin:25px auto 18px;max-width:680px;padding:27px 20px;background:linear-gradient(135deg,#fff9e8,#fff);color:#1b2850;border:7px double #c5a24b;border-radius:9px;box-shadow:0 15px 45px #0005}.cert .seal{font-size:35px}.cert h2{font-family:Georgia,serif;color:#263d72;font-size:clamp(23px,5vw,34px);margin:7px}.cert .name{font-family:Georgia,serif;font-size:clamp(23px,5vw,32px);font-weight:bold;color:#8a5b13;border-bottom:1px solid #c5a24b;display:inline-block;padding:8px 25px;margin:12px 0}.cert p{line-height:1.6;color:#35415f}.cert .foot{display:flex;justify-content:space-around;margin-top:23px;font-size:13px;color:#5c6680}.cert .foot span{border-top:1px solid #9da7bc;padding:8px 12px 0}.endbuttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:620px){body{padding:12px}.top{margin-bottom:13px}.answers{grid-template-columns:1fr}.answer{min-height:58px}.card{border-radius:20px}.actions{align-items:stretch}.actions button{flex:1}.cert{padding:18px 12px;border-width:5px}.cert .foot{gap:10px}.cert .foot span{padding-left:4px;padding-right:4px}}
+@media print{body{background:white;padding:0}.top,#intro,#quiz,#result .endbuttons,.resulticon,.scorebig,.resulttext{display:none!important}#result{display:block!important}.card{background:white;border:0;box-shadow:none;padding:0}.cert{box-shadow:none;margin:0 auto;width:100%;max-width:760px;min-height:480px;display:flex;flex-direction:column;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">✦ <span>ԳԻՏԵԼԻՔԻ ԱՐԵՆԱ</span></div><div class="pill">💻 Թվային աշխարհ • 50 հարց</div></div>
+ <section class="card hero" id="intro">
+  <div class="orb">🌐</div>
+  <div class="tag">ՄԻՆՉԵՎ ՍԿՍԵԼԸ՝ ՊԱՏՐԱՍՏՎԻՐ</div>
+  <h1>Բացահայտի՛ր <span class="grad">համացանցի աշխարհը</span></h1>
+  <p class="sub">Ստուգիր գիտելիքներդ համացանցի պատմության, ARPANET-ի, ցանցային արձանագրությունների, IP հասցեների և WWW-ի մասին։ Պատասխանիր 50 հարցի և վերջում ստացիր քո անձնական պատվոգիրը։</p>
+  <div class="stats"><div class="stat"><b>50</b><small>հարց</small></div><div class="stat"><b>4</b><small>տարբերակ</small></div><div class="stat"><b>🏆</b><small>պատվոգիր</small></div></div>
+  <label for="playerName">Խաղացողի անունը</label><input id="playerName" maxlength="32" placeholder="Գրիր քո անունը..." autocomplete="name">
+  <button class="primary start" id="startBtn">ՍԿՍԵԼ ԽԱՂԸ&nbsp; →</button>
+  <div class="sound"><span>🔊</span><span>Ձայնային էֆեկտները միացված են</span><button class="secondary" id="soundToggle" style="padding:7px 12px;font-size:13px">Անջատել ձայնը</button></div>
+ </section>
+ <section class="card hidden" id="quiz">
+  <div class="quizhead"><div class="player">Խաղացող՝ <strong id="playerLabel"></strong></div><div class="pill" id="scoreLabel">⭐ 0 միավոր</div></div>
+  <div class="progressbox"><div class="progresslabels"><span id="qCount">Հարց 1 / 50</span><span id="percent">2%</span></div><div class="bar"><div class="fill" id="progress"></div></div></div>
+  <div class="tag" id="topic">🧠 ԳԻՏԵԼԻՔԻ ՍՏՈՒԳՈՒՄ</div>
+  <h2 class="question" id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions"><span class="scoremini" id="scoreMini">Ճիշտ պատասխաններ՝ 0</span><button class="primary" id="nextBtn" disabled>Հաջորդ հարցը →</button></div>
+ </section>
+ <section class="card end hidden" id="result">
+  <div class="resulticon" id="resultIcon">🏆</div><div class="tag">ԽԱՂՆ ԱՎԱՐՏՎԱԾ Է</div>
+  <h1><span class="grad">Ապրե՛ս, <span id="resultName"></span></span></h1>
+  <div class="scorebig" id="finalScore">0 / 50</div><p class="resulttext" id="resultText"></p>
+  <div class="cert" id="certificate">
+   <div class="seal">🏅</div><div style="letter-spacing:3px;font-size:12px;color:#9b7628;font-weight:bold">ԳԻՏԵԼԻՔԻ ԱՐԵՆԱ</div>
+   <h2>ՊԱՏՎՈԳԻՐ</h2><p>Սույն պատվոգիրը շնորհվում է</p>
+   <div class="name" id="certName">Խաղացող</div>
+   <p>«Համացանցի պատմությունը և կառուցվածքը»<br>ուսումնական խաղին մասնակցելու և գիտելիքները ցուցադրելու համար։</p>
+   <p style="font-weight:bold;color:#8a5b13" id="certPoints">Արդյունք՝ 0 / 50 միավոր</p>
+   <div class="foot"><span>Ամսաթիվ՝ <b id="certDate"></b></span><span>Գիտելիքի ճանապարհը շարունակվում է ✦</span></div>
+  </div>
+  <div class="endbuttons"><button class="primary" onclick="window.print()">⬇ Ներբեռնել / տպել պատվոգիրը</button><button class="secondary" id="againBtn">↻ Նորից խաղալ</button></div>
+ </section>
+</div>
+<script>
+const questions = [
+{t:"Համացանցի հիմունքներ",q:"Ի՞նչ է համակարգչային ցանցը։",a:["Միայն մեկ համակարգիչ","Փոխկապակցված սարքերի համակարգ՝ տվյալների փոխանակման համար","Համակարգչի առանձին ծրագիր","Միայն ինտերնետային էջ"],c:1},
+{t:"Համացանցի հիմունքներ",q:"Ո՞րն է համացանցի հիմնական հնարավորություններից մեկը։",a:["Միայն խաղեր խաղալը","Միայն նկարներ պահելը","Տեղեկատվության և տվյալների փոխանակումը","Համակարգչի էկրանի չափը մեծացնելը"],c:2},
+{t:"Համացանցի պատմություն",q:"Ո՞ր թվականին է սկսվել համացանցի պատմությունը՝ ըստ դասագրքի։",a:["1945 թ.","1957 թ.","1969 թ.","1989 թ."],c:1},
+{t:"Համացանցի պատմություն",q:"1950-ականներին ԱՄՆ-ի պաշտպանական համակարգի շրջանակում ի՞նչ էին ստեղծում։",a:["Առաջին սմարթֆոնները","Համակարգչային ցանցեր՝ տեղեկատվության փոխանակման համար","Սոցիալական ցանցեր","Վեբ կայքեր"],c:1},
+{t:"Համացանցի պատմություն",q:"Ո՞ր իրադարձությունն է տեղի ունեցել 1958 թվականին։",a:["Ստեղծվել է WWW-ն","Արձակվել է «Սպուտնիկ 1» արբանյակը","Ստեղծվել է IPv6-ը","Գործարկվել է առաջին վեբ զննարկիչը"],c:1},
+{t:"Համացանցի պատմություն",q:"Ո՞ր երկրի կողմից արձակվեց «Սպուտնիկ 1»-ը։",a:["ԱՄՆ","Ֆրանսիա","Խորհրդային Միություն","Մեծ Բրիտանիա"],c:2},
+{t:"Համացանցի պատմություն",q:"Ի՞նչ էր ARPA-ն։",a:["ԱՄՆ-ի պաշտպանական հետազոտությունների առաջատար նախագծերի գործակալություն","Համակարգչային խաղ","Համացանցային զննարկիչ","Հեռախոսային ընկերություն"],c:0},
+{t:"Համացանցի պատմություն",q:"Ի՞նչ էր ARPA-ի հիմնական նպատակը։",a:["Ստեղծել հեռուստատեսային հաղորդումներ","Մշակել նոր տեխնոլոգիաներ և համակարգչային ցանց","Արտադրել համակարգչային խաղեր","Ստեղծել սոցիալական ցանց"],c:1},
+{t:"Համացանցի պատմություն",q:"Ինչպե՞ս էր կոչվում ARPA-ի հետ կապված ցանցը։",a:["WWW","ARPANET","NSFNET","Ethernet"],c:1},
+{t:"Համացանցի պատմություն",q:"Ո՞ր տեխնոլոգիան էր կարևոր ARPANET-ի աշխատանքի համար։",a:["Փաթեթների փոխարկում (Packet switching)","Միայն ձայնային կապ","Թվային լուսանկարահանում","Գունավոր տպագրություն"],c:0},
+{t:"Համացանցի պատմություն",q:"Ի՞նչ է նշանակում փաթեթների փոխարկումը։",a:["Տվյալների ուղարկում փոքր փաթեթներով","Համակարգչի անջատում","Էկրանի պատկերների փոխում","Ֆայլերի ջնջում"],c:0},
+{t:"Համացանցի պատմություն",q:"Ո՞ր թվականին է համարվում ARPANET-ի առաջին կապի հաստատման օրը։",a:["1957 թ.","1969 թ.","1983 թ.","1989 թ."],c:1},
+{t:"Համացանցի պատմություն",q:"Ո՞ր օրն է նշվում որպես համացանցի ծննդյան օր՝ ըստ դասագրքի։",a:["Հոկտեմբերի 29","Մայիսի 9","Հունվարի 1","Դեկտեմբերի 31"],c:0},
+{t:"Համացանցի պատմություն",q:"Ո՞ր թվականին ARPANET-ը դեռ օգտագործում էր NCP արձանագրությունը։",a:["Մինչև 1983 թ.","Մինչև 1958 թ.","Մինչև 1960 թ.","Մինչև 2000 թ."],c:0},
+{t:"Համացանցի պատմություն",q:"Ի՞նչ արձանագրություն էր օգտագործվում ARPANET-ում մինչև 1983 թվականը։",a:["HTTP","FTP","NCP","IPv6"],c:2},
+{t:"Համացանցի պատմություն",q:"Ո՞ր թվականին ARPANET-ը փոխարինվեց NSFNET-ով՝ ըստ դասագրքի։",a:["1969 թ.","1971 թ.","1985 թ.","1999 թ."],c:2},
+{t:"Համացանցի պատմություն",q:"Ի՞նչ է նշանակում NSFNET հապավումը։",a:["National Science Foundation Network","New System File Network","National Secure Fiber Network","Network Service Format"],c:0},
+{t:"Համացանցի պատմություն",q:"Ո՞ր թվականին Թիմ Բերներս-Լին ստեղծեց Համաշխարհային սարդոստայնը։",a:["1969 թ.","1983 թ.","1985 թ.","1989 թ."],c:3},
+{t:"Համացանցի պատմություն",q:"Ո՞վ է ստեղծել Համաշխարհային սարդոստայնը (WWW)։",a:["Բիլ Գեյթսը","Թիմ Բերներս-Լին","Սթիվ Ջոբսը","Ալան Թյուրինգը"],c:1},
+{t:"WWW և ծառայություններ",q:"Ի՞նչ է WWW-ն։",a:["Համաշխարհային սարդոստայն՝ վեբ էջերի և տեղեկատվության համակարգ","Համակարգչի հիշողության տեսակ","Միայն էլեկտրոնային փոստ","Համակարգչային վիրուս"],c:0},
+{t:"WWW և ծառայություններ",q:"Ի՞նչ հնարավորություն է տալիս Համաշխարհային սարդոստայնը։",a:["Մուտք գործել և դիտել տարբեր վեբ էջեր","Միայն զանգեր կատարել","Միայն տպել փաստաթղթեր","Միայն համակարգիչ միացնել"],c:0},
+{t:"WWW և ծառայություններ",q:"Ո՞րն է վեբ էջերի դիտման համար օգտագործվող ծրագրի անվանումը։",a:["Օպերացիոն համակարգ","Վեբ զննարկիչ","Հաշվիչ","Գրաֆիկական քարտ"],c:1},
+{t:"WWW և ծառայություններ",q:"Ի՞նչ է վեբ կայքը։",a:["Փոխկապակցված վեբ էջերի ամբողջություն","Միայն մեկ համակարգչի մկնիկը","Տվյալների մալուխ","Համակարգչի մարտկոց"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ի՞նչ են ցանցային արձանագրությունները։",a:["Ցանցում տվյալների փոխանակման կանոններ","Համակարգչի արտաքին մասեր","Խաղերի տեսակներ","Միայն գաղտնաբառեր"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ո՞ր արձանագրությունների խումբն է ապահովում տվյալների հուսալի փոխանակումը։",a:["TCP/IP","JPEG","MP3","PDF"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ի՞նչ է TCP/IP-ն։",a:["Ցանցային հաղորդակցության արձանագրությունների խումբ","Տեսանյութի ձևաչափ","Համակարգչի մոդել","Վեբ կայքի անուն"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ի՞նչ է FTP-ն։",a:["Ֆայլերի փոխանցման արձանագրություն","Վեբ էջերի ձևավորման լեզու","Էլեկտրոնային փոստի հասցե","Համակարգչային վիրուս"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ի՞նչ է HTTP-ն։",a:["Հիպերտեքստի փոխանցման արձանագրություն","Համակարգչի հիշողության տեսակ","Ցանցային քարտի անուն","Տեսանյութի ձևաչափ"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"HTTP-ն ինչի՞ փոխանցման հետ է կապված։",a:["HTML փաստաթղթերի և վեբ բովանդակության","Միայն ձայնային ֆայլերի","Միայն համակարգչային խաղերի","Էլեկտրական հոսանքի"],c:0},
+{t:"Ցանցային արձանագրություններ",q:"Ո՞ր լեզվով են հիմնականում կառուցվում վեբ էջերի փաստաթղթերը։",a:["HTML","FTP","TCP","IP"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է IP հասցեն։",a:["Ցանցում սարքը նույնականացնող հասցե","Համակարգչի գույնը","Վեբ էջի վերնագիրը","Գաղտնաբառի տեսակ"],c:0},
+{t:"IP հասցեներ",q:"Ինչի՞ համար է անհրաժեշտ IP հասցեն։",a:["Ցանցում սարքերը ճանաչելու և տվյալներն ուղղորդելու","Համակարգիչը լիցքավորելու","Էկրանը մաքրելու","Ծրագրեր նկարելու"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է IPv4-ը։",a:["Internet Protocol version 4","Internet Program version 4","Internal Protocol video 4","Internet Page version 4"],c:0},
+{t:"IP հասցեներ",q:"Քանի՞ բիթից է կազմված IPv4 հասցեն։",a:["16","32","64","128"],c:1},
+{t:"IP հասցեներ",q:"IPv4 հասցեն սովորաբար քանի՞ թվային մասից է կազմված՝ կետերով բաժանված։",a:["2","3","4","6"],c:2},
+{t:"IP հասցեներ",q:"Ո՞րն է IPv4 հասցեի ճիշտ օրինակ։",a:["192.168.1.1","192-168-1","www.192.168","256.300.1.1"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է IPv6-ը։",a:["Internet Protocol version 6","Internet Program version 6","Internal Page version 6","Internet Provider version 6"],c:0},
+{t:"IP հասցեներ",q:"Քանի՞ բիթից է կազմված IPv6 հասցեն։",a:["32","64","128","256"],c:2},
+{t:"IP հասցեներ",q:"Ինչո՞ւ է ստեղծվել IPv6-ը։",a:["IP հասցեների ավելի մեծ քանակ ապահովելու համար","Համակարգիչները փոքրացնելու համար","Վեբ էջերը գունավորելու համար","Միայն խաղեր ստեղծելու համար"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է հանրային IP հասցեն։",a:["Հասցե, որը կարող է օգտագործվել համացանցում սարքը նույնականացնելու համար","Միայն տան ներսում օգտագործվող հասցե","Համակարգչի գաղտնաբառ","Վեբ կայքի անուն"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է մասնավոր IP հասցեն։",a:["Տեղային ցանցում օգտագործվող հասցե","Ամբողջ աշխարհում բոլորին տրվող նույն հասցեն","Միայն կայքի հասցե","Էլեկտրոնային փոստի հասցե"],c:0},
+{t:"IP հասցեներ",q:"Ո՞ր հասցեների միջակայքն է մասնավոր՝ ըստ դասագրքի։",a:["10.0.0.0–10.255.255.255","8.8.8.8–8.8.8.9","1.1.1.1–1.1.1.2","224.0.0.0–239.255.255.255"],c:0},
+{t:"IP հասցեներ",q:"Ո՞ր միջակայքն է մասնավոր B դասի հասցեների համար։",a:["172.16.0.0–172.31.255.255","192.0.0.0–192.0.0.255","224.0.0.0–239.255.255.255","127.0.0.0–127.255.255.255"],c:0},
+{t:"IP հասցեներ",q:"Ո՞ր միջակայքն է մասնավոր C դասի հասցեների համար։",a:["192.168.0.0–192.168.255.255","10.0.0.0–10.255.255.255","172.0.0.0–172.15.255.255","240.0.0.0–255.255.255.255"],c:0},
+{t:"IP հասցեներ",q:"Ի՞նչ է բազմահասցեական (Multicast) հասցեն։",a:["Հասցե, որն օգտագործվում է տվյալները հասցեատերերի խմբին ուղարկելու համար","Միայն մեկ համակարգչի անուն","Գաղտնաբառի տեսակ","Տեղային ֆայլի հասցե"],c:0},
+{t:"Ցանցային սարքեր",q:"Ի՞նչ են սերվերները։",a:["Ցանցի այլ սարքերին ծառայություններ կամ տվյալներ տրամադրող համակարգիչներ","Միայն խաղային սարքեր","Էկրանի տեսակներ","Միայն տպիչներ"],c:0},
+{t:"Ցանցային սարքեր",q:"Ի՞նչ է երթուղիչը (router)։",a:["Ցանցերի միջև տվյալների փոխանցումն ուղղորդող սարք","Տեքստ գրելու ծրագիր","Համակարգչի բարձրախոս","Միայն հիշողության կրիչ"],c:0},
+{t:"Ցանցային սարքեր",q:"Ո՞ր սարքը կարող է միացնել մի քանի սարք տեղային ցանցին։",a:["Ցանցային անջատիչ (switch)","Սկաներ","Բարձրախոս","Մկնիկ"],c:0},
+{t:"Ցանցային սարքեր",q:"Ի՞նչ է տեղային համակարգչային ցանցը (LAN)։",a:["Սահմանափակ տարածքում միավորված սարքերի ցանց","Ամբողջ աշխարհի բոլոր ցանցերի անունը","Միայն բջջային կապ","Միայն վեբ կայք"],c:0},
+{t:"Կրկնություն",q:"Ո՞ր պնդումն է ճիշտ։",a:["WWW-ն և համացանցը նույն հասկացությունն են բոլոր առումներով","Համացանցը ցանցերի համաշխարհային համակարգ է, իսկ WWW-ն դրա ծառայություններից է","FTP-ն համակարգչի մաս է","IP հասցեն վեբ էջի գույնն է"],c:1}
+];
+let index=0,score=0,answered=false,player="",soundOn=true,audioCtx=null;
+const $=id=>document.getElementById(id);
+function tone(freq,dur,type='sine',vol=.06){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function goodSound(){tone(660,.12);setTimeout(()=>tone(880,.18),110)}
+function badSound(){tone(190,.25,'triangle')}
+function start(){player=$('playerName').value.trim();if(!player){$('playerName').focus();$('playerName').style.borderColor='var(--red)';return}$('intro').classList.add('hidden');$('quiz').classList.remove('hidden');$('playerLabel').textContent=player;render()}
+function render(){answered=false;$('nextBtn').disabled=true;$('feedback').className='feedback';$('feedback').textContent='';let q=questions[index];$('qCount').textContent=`Հարց ${index+1} / ${questions.length}`;$('percent').textContent=Math.round((index+1)/questions.length*100)+'%';$('progress').style.width=((index+1)/questions.length*100)+'%';$('topic').textContent='✦ '+q.t.toUpperCase();$('question').textContent=q.q;$('scoreLabel').textContent='⭐ '+score+' միավոր';$('scoreMini').textContent='Ճիշտ պատասխաններ՝ '+score;
+let holder=$('answers');holder.innerHTML='';q.a.forEach((answer,i)=>{let b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.querySelector('span:last-child').textContent=answer;b.addEventListener('click',()=>choose(i,b));holder.appendChild(b)})}
+function choose(choice,button){if(answered)return;answered=true;let q=questions[index],buttons=[...$('answers').children],fb=$('feedback');buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct')});if(choice===q.c){score++;goodSound();fb.textContent='✓ Ճիշտ է։ Գերազանց աշխատանք։';fb.className='feedback good'}else{button.classList.add('wrong');badSound();fb.textContent='✕ Այս անգամ ճիշտ չէ։ Ճիշտ պատասխանն է՝ '+q.a[q.c];fb.className='feedback bad'}$('scoreLabel').textContent='⭐ '+score+' միավոր';$('scoreMini').textContent='Ճիշտ պատասխաններ՝ '+score;$('nextBtn').disabled=false;$('nextBtn').textContent=index===questions.length-1?'Տեսնել արդյունքը 🏆':'Հաջորդ հարցը →'}
+function next(){if(!answered)return;index++;if(index<questions.length)render();else finish()}
+function finish(){ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('resultName').textContent=player;$('certName').textContent=player;$('finalScore').textContent=score+' / '+questions.length;$('certPoints').textContent='Արդյունք՝ '+score+' / 50 միավոր';$('certDate').textContent=new Date().toLocaleDateString('hy-AM');let pct=score/questions.length;if(pct>=.9){$('resultIcon').textContent='🏆';$('resultText').textContent='Հիանալի արդյունք։ Դու շատ լավ գիտես համացանցի պատմությունն ու կառուցվածքը։ Շարունակի՛ր բացահայտել թվային աշխարհը։';}else if(pct>=.65){$('resultIcon').textContent='🥇';$('resultText').textContent='Շատ լավ աշխատանք։ Դու արդեն լավ գիտելիքներ ունես։ Մի փոքր կրկնիր դասը և կկարողանաս ավելի բարձր արդյունք գրանցել։';}else if(pct>=.4){$('resultIcon').textContent='🌟';$('resultText').textContent='Լավ փորձ էր։ Կրկնիր դասի նյութը և փորձիր կրկին. ամեն նոր փորձ քեզ ավելի գիտակ կդարձնի։';}else{$('resultIcon').textContent='🚀';$('resultText').textContent='Սա գիտելիքներդ զարգացնելու լավ սկիզբ է։ Վերանայիր դասը և կրկին փորձիր։ Դու կարող ես։'}goodSound()}
+function again(){index=0;score=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('playerName').value=player}
+$('startBtn').addEventListener('click',start);$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});$('nextBtn').addEventListener('click',next);$('againBtn').addEventListener('click',again);
+$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'Անջատել ձայնը':'Միացնել ձայնը';if(soundOn)goodSound()});
+</script>
+</body></html>
